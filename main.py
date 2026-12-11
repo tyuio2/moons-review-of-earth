@@ -2,11 +2,13 @@
 """Write one line: the Moon's review of Earth.
 
 The program is deterministic: it always writes the same single line,
-makes no network calls, and reads no clock or random input.
+makes no network calls, reads no clock or random input, and writes the
+line to entry.txt as well as printing it.
 """
 
 import os
 
+# One line, at most 140 characters.
 LINE = "I gave you tides for four billion years, and you thanked me by lighting the night so bright you can no longer see me."
 
 

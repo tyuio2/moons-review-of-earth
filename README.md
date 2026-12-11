@@ -18,7 +18,8 @@ cat output/entry.txt
 The program writes exactly one line to `entry.txt` inside the directory
 named by `MAKEFUN_OUTPUT_DIR` (`/output` in the grader), prints that same
 line to stdout, and exits 0. It uses only the Python standard library,
-needs no network, and always produces the same output.
+needs no network, and always produces the same output. The output
+directory is created if it does not already exist.
 
 ## Reproduce
 
@@ -32,7 +33,7 @@ wc -c /tmp/moon-review-run-1/entry.txt
 ```
 
 The two runs are byte-identical. The file holds one line of 117 characters
-plus a trailing newline.
+plus a trailing newline, and its mode is 644.
 
 ## Built with AI assistance
 
