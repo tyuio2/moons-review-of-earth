@@ -9,6 +9,7 @@ line to entry.txt as well as printing it.
 import os
 
 # One line, at most 140 characters.
+
 LINE = "I gave you tides for four billion years, and you thanked me by lighting the night so bright you can no longer see me."
 
 
