@@ -1,28 +1,23 @@
-#!/usr/bin/env python3
-"""Write one line: the Moon's review of Earth.
+"""One line, at most 140 characters.
 
-The program is deterministic: it always writes the same single line,
-makes no network calls, reads no clock or random input, and writes the
-line to entry.txt as well as printing it.
+The Moon reviews Earth after watching it for four billion years.
+The program writes exactly one line to entry.txt.
 """
 
 import os
-
-# One line, at most 140 characters.
+from pathlib import Path
 
 LINE = "I gave you tides for four billion years, and you thanked me by lighting the night so bright you can no longer see me."
 
 
-def main() -> int:
-    output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-    os.makedirs(output_dir, exist_ok=True)
-    path = os.path.join(output_dir, "entry.txt")
-    with open(path, "w", encoding="utf-8", newline="\n") as f:
-        f.write(LINE + "\n")
-    os.chmod(path, 0o644)
+def main():
+    output_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
+    output_dir.mkdir(parents=True, exist_ok=True)
+    entry = output_dir / "entry.txt"
+    entry.write_text(LINE + "\n", encoding="utf-8")
+    os.chmod(entry, 0o644)
     print(LINE)
-    return 0
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    main()
